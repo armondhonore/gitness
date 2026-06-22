@@ -1,0 +1,17 @@
+application:
+  name: gitness
+  pods:
+  - name: app
+    image: harness/gitness:latest
+    path: /
+    servicePorts:
+    - 3000
+    vars:
+      GITNESS_URL_BASE: "https://relaxed-weasel-gitness.cloud.nexlayer.ai"
+      GITNESS_TOKEN_COOKIE_NAME: token
+      GITNESS_DATABASE_DRIVER: sqlite3
+      GITNESS_DATABASE_DATASOURCE: "/data/gitness.db"
+    volumes:
+    - name: gitness-data
+      mountPath: /data
+      size: 10Gi
