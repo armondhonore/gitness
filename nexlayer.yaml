@@ -2,7 +2,7 @@ application:
   name: gitness
   pods:
   - name: app
-    image: harness/gitness:latest
+    image: mirror.gcr.io/harness/gitness:latest
     path: /
     servicePorts:
     - 3000
